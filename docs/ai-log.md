@@ -24,3 +24,12 @@ state machine, and state-event table. I accepted suggestions
 regarding availability checks, payment failure handling,
 and invalid state transitions. Refund processing was excluded
 to avoid unnecessary complexity in the educational project.
+
+## Lab 4 — 2026-12-08
+
+ChatGPT was used to help prepare the Structurizr DSL
+model and architecture decision record. A monolithic
+Java console application with PostgreSQL was selected.
+Microservices and a separate web interface were excluded
+to avoid unnecessary complexity. The architecture diagrams
+were generated using Structurizr Playground.

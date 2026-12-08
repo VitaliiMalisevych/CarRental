@@ -1,56 +1,62 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Car Rental System" "System for managing car rentals." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        customer = person "Customer" "Browses cars, rents cars and cancels rentals."
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        manager = person "Manager" "Manages cars and processes rentals."
+
+        carRental = softwareSystem "Car Rental System" "Manages cars, rentals and payments." {
+
+            app = container "Console Application" "Provides the user interface and implements rental business rules." "Java 21, Hibernate ORM"
+
+            database = container "Database" "Stores customers, managers, cars, rentals and payments." "PostgreSQL" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        paymentProvider = softwareSystem "Payment Provider" "Processes rental payments." "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
-        webApp -> api "Calls" "JSON/HTTP"
-        api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        customer -> app "Browses cars and manages own rentals"
+        manager -> app "Manages cars and processes rentals"
+
+        app -> database "Reads and writes rental data" "JDBC / SQL"
+
+        app -> paymentProvider "Requests payment and receives result" "Simulated integration"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext carRental "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+
+        container carRental "containers" {
             include *
             autolayout tb
         }
+
         styles {
             element "Person" {
                 shape Person
                 background #08427b
                 color #ffffff
             }
+
             element "Software System" {
                 background #1168bd
                 color #ffffff
             }
+
             element "External" {
                 background #8a8a8a
                 color #ffffff
             }
+
             element "Container" {
                 background #438dd5
                 color #ffffff
             }
+
             element "Database" {
                 shape Cylinder
-            }
-            element "Browser" {
-                shape WebBrowser
             }
         }
     }

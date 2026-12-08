@@ -1,11 +1,16 @@
 # Lab 4 — Architecture
 
-The model is one text file: [workspace.dsl](workspace.dsl) (Structurizr DSL). Both pictures below are **views of that
-one model**, exported from it.
+The model is defined in one file:
+[workspace.dsl](workspace.dsl) (Structurizr DSL).
+Both diagrams are views of the same architecture model.
 
 ## System context view
 
 ![System context view](context.svg)
+
+The Car Rental System interacts with two human actors:
+Customer and Manager, and one external system:
+Payment Provider.
 
 ## Container view
 
@@ -13,22 +18,48 @@ one model**, exported from it.
 
 | Container | Technology | What it is responsible for |
 |---|---|---|
-| **Web App** | _TODO_ | _TODO_ |
-| **API** | _TODO_ | _TODO_ |
-| **Database** | _TODO_ | _TODO_ |
+| Console Application | Java 21, Hibernate ORM | User interaction, rental management, business rules, and payment processing integration. |
+| Database | PostgreSQL | Stores customers, managers, cars, rentals, and payments. |
 
-## ADR-001 — TODO: the decision, as one short sentence
+## ADR-001 — Use a monolithic console application
 
 **Status:** accepted
 
-**Context.** _TODO: the situation that makes a decision necessary, and what makes it hard. Refer to your models:
-a use case step, an extension, a business rule._
+**Context.**
 
-**Decision.** _TODO: what you decided, in the active voice: "The API …"._
+The Car Rental System must support rental management,
+availability validation, and payment processing.
+
+According to BR-1, overlapping rentals must be prevented.
+According to BR-2, a rental can be confirmed only
+after successful payment.
+
+The system is a small educational project and does not
+require independently deployed application services.
+
+**Decision.**
+
+The system uses a monolithic Java console application
+with Hibernate ORM and a PostgreSQL database.
+
+RentalService implements rental business rules.
+Database transactions and car locking prevent
+overlapping reservations.
+
+The external Payment Provider is simulated.
 
 **Consequences.**
 
-- ✓ _TODO: what becomes easier or safer_
-- ✗ _TODO: what becomes harder — every real decision has a price_
+- Simplified development and deployment.
+- Business rules are managed in one application.
+- Database transactions provide consistent rental data.
+- No additional web server or REST API is required.
+- Application components cannot be deployed independently.
+- The console interface is less convenient than a web interface.
 
-**Alternatives that were rejected.** _TODO (optional): what else you considered, and why not._
+**Alternatives that were rejected.**
+
+- Microservices architecture: unnecessary complexity
+  for a small educational project.
+- Web application with REST API: requires additional
+  frontend and backend infrastructure.
