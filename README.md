@@ -32,6 +32,10 @@ How AI was used: [docs/ai-log.md](docs/ai-log.md).
 |---|---|
 | BR-1 | A car cannot have overlapping rentals in the CONFIRMED or ACTIVE state. |
 | BR-2 | A rental can be confirmed only after successful payment. |
+| BR-3 | The rental end date must be later than the start date. |
+| BR-4 | A rental can start only from the CONFIRMED state and with an assigned manager. |
+| BR-5 | An active rental cannot be cancelled. |
+| BR-6 | Completed and cancelled rentals cannot be reopened. |
 
 ## Technologies
 
