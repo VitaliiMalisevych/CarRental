@@ -33,3 +33,14 @@ Java console application with PostgreSQL was selected.
 Microservices and a separate web interface were excluded
 to avoid unnecessary complexity. The architecture diagrams
 were generated using Structurizr Playground.
+
+## Lab 5 — 2026-12-08
+
+ChatGPT was used to help implement the Java entities,
+Hibernate configuration, rental service, console interface,
+simulated payment provider and JUnit tests.
+I configured PostgreSQL, ran the application and verified
+the database records and rental scenarios.
+All 12 automated tests passed in IntelliJ IDEA and through
+Maven Wrapper. I accepted the simplified console interface
+and simulated payment processing to focus on UC2.
