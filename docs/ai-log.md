@@ -1,16 +1,18 @@
 # AI log
 
-One short entry per lab — a few honest lines are enough.
-If you did not use AI in a lab, write one line instead: "Lab 2 — AI not used."
-Never give an AI tool passwords, keys or other people's personal data.
-
 ## Lab 1 — 2026-12-08
 
-| | |
-|---|---|
-| **Tool** | ChatGPT |
-| **What I asked** | Assistance with requirements, use case specification, and PlantUML based on the provided templates. |
-| **What I accepted** | Suggested use cases and business rules. The UML diagram was generated locally and visually checked. |
-| **What I rejected, and why** | Using an online PlantUML editor because local PlantUML was already installed. |
+ChatGPT was used to help define system requirements, describe
+the main rental scenario, and prepare the use case diagram.
+I accepted suggestions regarding business rules and rental
+states. I chose local PlantUML generation instead of an online
+editor and verified the generated SVG diagram.
 
-<!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
+## Lab 2 — 2026-12-08
+
+ChatGPT was used to help prepare the class diagram, ERD,
+and mapping between domain classes and database tables.
+I accepted suggestions regarding entity relationships,
+data types, and constraints. I chose a simplified model
+with one payment per rental and optional manager assignment
+to avoid unnecessary complexity.
